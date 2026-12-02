@@ -87,5 +87,17 @@ def delete_book(book_id):
     flash(f"Book '{title}' was deleted successfully.")
     return redirect(url_for('home'))
 
+@app.route('/author/<int:author_id>/delete', methods=['POST'])
+def delete_author(author_id):
+    author = db.session.get(Author, author_id)
+    if author is None:
+        flash("Author not found.")
+        return redirect(url_for('home'))
+    name = author.name
+    db.session.delete(author)
+    db.session.commit()
+    flash(f"Author '{name}' and all their books were deleted successfully.")
+    return redirect(url_for('home'))
+
 # with app.app_context():
 #    db.create_all()

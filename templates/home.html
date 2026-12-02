@@ -12,7 +12,9 @@
   </head>
   <body>
 
+
     <h1>My Digital Library</h1>
+
 
     {% with messages = get_flashed_messages() %}
       {% for m in messages %}
@@ -20,11 +22,13 @@
       {% endfor %}
     {% endwith %}
 
+
     <form action="/" method="GET">
       <input type="text" name="q" placeholder="Search by title" value="{{ search }}">
       <input type="hidden" name="sort" value="{{ sort }}">
       <input type="submit" value="Search">
     </form>
+
 
     <p>
       Sort by:
@@ -33,14 +37,17 @@
       <a href="/?sort=year&q={{ search }}">Year</a>
     </p>
 
+
     <p>
       <a href="/add_author">Add Author</a> |
       <a href="/add_book">Add Book</a>
     </p>
 
+
     {% if no_results %}
       <p>No books match "{{ search }}".</p>
     {% endif %}
+
 
     {% for book in books %}
     <div class="book">
@@ -49,11 +56,18 @@
            alt="Cover of {{ book.title }}">
       <h3>{{ book.title }}</h3>
       <p>by {{ book.author.name }} ({{ book.publication_year }})</p>
+
       <form action="/book/{{ book.id }}/delete" method="POST">
         <input type="submit" value="Delete Book">
       </form>
+
+      <form action="/author/{{ book.author.id }}/delete" method="POST"
+            onsubmit="return confirm('Delete this author and ALL their books?');">
+        <input type="submit" value="Delete Author">
+      </form>
     </div>
     {% endfor %}
+
 
   </body>
 </html>
