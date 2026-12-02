@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Digital Library</title>
+    <style>
+      .cover { width: 100px; height: 150px; object-fit: cover; object-position: center; }
+      .book { margin-bottom: 20px; }
+      .flash { color: green; }
+    </style>
+  </head>
+  <body>
+
+    <h1>My Digital Library</h1>
+
+    {% with messages = get_flashed_messages() %}
+      {% for m in messages %}
+        <p class="flash">{{ m }}</p>
+      {% endfor %}
+    {% endwith %}
+
+    <form action="/" method="GET">
+      <input type="text" name="q" placeholder="Search by title" value="{{ search }}">
+      <input type="hidden" name="sort" value="{{ sort }}">
+      <input type="submit" value="Search">
+    </form>
+
+    <p>
+      Sort by:
+      <a href="/?sort=title&q={{ search }}">Title</a> |
+      <a href="/?sort=author&q={{ search }}">Author</a> |
+      <a href="/?sort=year&q={{ search }}">Year</a>
+    </p>
+
+    <p>
+      <a href="/add_author">Add Author</a> |
+      <a href="/add_book">Add Book</a>
+    </p>
+
+    {% if no_results %}
+      <p>No books match "{{ search }}".</p>
+    {% endif %}
+
+    {% for book in books %}
+    <div class="book">
+      <img class="cover"
+           src="https://covers.openlibrary.org/b/isbn/{{ book.isbn }}-M.jpg"
+           alt="Cover of {{ book.title }}">
+      <h3>{{ book.title }}</h3>
+      <p>by {{ book.author.name }} ({{ book.publication_year }})</p>
+      <form action="/book/{{ book.id }}/delete" method="POST">
+        <input type="submit" value="Delete Book">
+      </form>
+    </div>
+    {% endfor %}
+
+  </body>
+</html>
